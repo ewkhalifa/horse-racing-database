@@ -1,0 +1,14 @@
+.DS_Store
+.env
+.idea/
+*.class
+out/
+target/
+.ipynb_checkpoints/
+src/main/resources/application.properties
+
+*.csv
+*.xlsx
+campus.png
+building-xy.json
+*seed*.sql
