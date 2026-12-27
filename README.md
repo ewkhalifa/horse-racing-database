@@ -1,6 +1,16 @@
 # Horse racing database · ICS 321
 
-A JavaFX desktop client for a MySQL race database. Guests can browse records. Administrators can enter results, transfer horses, approve trainers and remove owners. The SQL directory contains the schema, procedures and triggers.
+A JavaFX desktop client for managing race results and horse ownership in MySQL. Guests can browse records. Administrators can enter results, transfer horses between stables, approve trainers and remove owners.
+
+## What happens when an owner leaves?
+
+A horse may have more than one owner. The [stored procedure](sql/02_procedures_and_triggers.sql) identifies horses owned solely by the departing owner before removing ownership links. It removes results for those horses and retains horses that still have another owner.
+
+The procedure groups these changes in a transaction and rolls back on SQL errors. A trigger copies deleted horse records into an archive table with a timestamp. The [schema](sql/01_core_schema.sql) shows how ownership, races and results connect.
+
+## MySQL compatibility
+
+For a fresh MySQL 8 installation, change the two declarations in a local copy of script 02 from `CREATE OR REPLACE TRIGGER` and `CREATE OR REPLACE PROCEDURE` to `CREATE TRIGGER` and `CREATE PROCEDURE` before running it. Use a separate test database.
 
 ## Run locally
 
